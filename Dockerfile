@@ -15,6 +15,7 @@ RUN apt-get update && apt-get install -y \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
     libonig-dev \
+    libzip-dev \
     pkg-config \
     build-essential \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
@@ -29,6 +30,7 @@ RUN apt-get update && apt-get install -y \
         zip \
         sodium \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
+
 
 # Get Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
