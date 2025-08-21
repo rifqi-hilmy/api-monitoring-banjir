@@ -14,7 +14,7 @@ class SensorDataSeeder extends Seeder
      */
     public function run(): void
     {
-        foreach ([1, 2, 3] as $perangkatId) {
+        foreach ([2, 3] as $perangkatId) {
             for ($i = 0; $i < 2; $i++) {
                 SensorData::create([
                     'perangkat_id' => $perangkatId,

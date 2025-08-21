@@ -20,14 +20,13 @@ class LogNotifikasiSeeder extends Seeder
     {
         $userId = User::where('roles', 'warga')->first()->id;
         $perangkatIds = Perangkat::pluck('id')->toArray();
-        $types = ['info', 'warning', 'danger'];
 
-        for ($i = 0; $i < 20; $i++) {
+        for ($i = 0; $i < 5; $i++) {
             LogNotifikasi::create([
                 'user_id' => $userId,
                 'perangkat_id' => $perangkatIds[array_rand($perangkatIds)],
                 'pesan' => 'Notifikasi ke-' . ($i + 1),
-                'type' => $types[array_rand($types)],
+                'type' => 'Pesan Notifikasi',
             ]);
         }
     }
