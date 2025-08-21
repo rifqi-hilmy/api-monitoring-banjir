@@ -1,13 +1,12 @@
 FROM php:8.2-cli
 
-#install system dependencies
+# Install system dependencies
 RUN apt-get update && apt-get install -y \
     git \
     curl \
     unzip \
     zip \
     libpng-dev \
-    libonig-dev \
     libxml2-dev \
     libsodium-dev \
     libpq-dev \
@@ -15,31 +14,36 @@ RUN apt-get update && apt-get install -y \
     default-libmysqlclient-dev \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
+    pkg-config \
+    build-essential \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install pdo_pgsql pdo_mysql mbstring exif pcntl bcmath gd zip sodium
+    && docker-php-ext-install -j$(nproc) \
+        pdo_pgsql \
+        pdo_mysql \
+        mbstring \
+        exif \
+        pcntl \
+        bcmath \
+        gd \
+        zip \
+        sodium \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-#Get Composer
+# Get Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-#Install Node. js and npm
+# Install Node.js and npm
 RUN curl -sL https://deb.nodesource.com/setup_18.x | bash - && \
-    apt-get update && apt-get install -y nodejs
+    apt-get update && apt-get install -y nodejs && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
 
-
-#Set working directory
 WORKDIR /var/www/html
 
-#Copy existing application directory contents
 COPY . .
 
-#Expose port used by php artisan serve
 EXPOSE 8000
 
-#Install PHP dependencies
 RUN composer install
-
-#Install Node.js dependencies
 RUN npm install
 
-#Run Laravel migrations and start server
 CMD php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=8000
