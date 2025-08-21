@@ -3,7 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\AuthController;
-use App\Http\Controllers\Api\v1\UserController;
+use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Controllers\Api\V1\PerangkatController;
 use App\Http\Controllers\Api\V1\LogNotifikasiController;
 use App\Http\Controllers\Api\V1\SensorMonitorController;
