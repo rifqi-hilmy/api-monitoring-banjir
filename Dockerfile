@@ -14,6 +14,7 @@ RUN apt-get update && apt-get install -y \
     default-libmysqlclient-dev \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
+    libonig-dev \
     pkg-config \
     build-essential \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
